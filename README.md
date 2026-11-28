@@ -10,7 +10,7 @@ the [Verax Attestation Registry](https://www.ver.ax/) on [Linea](https://linea.b
 
 ## 🌐 Live Demo
 
-Visit [discord.alainnicolas.fr](https://discord.alainnicolas.fr/) to try the application.
+Visit [alainnicolas.fr/discord](https://alainnicolas.fr/discord/) to try the application.
 
 ## ✨ Features
 
@@ -136,7 +136,7 @@ Copy the `.env.example` files and fill in your values:
 | `VITE_WALLETCONNECT_PROJECT_ID` | WalletConnect/Reown project ID | [Reown Cloud](https://cloud.reown.com/)                                 |
 | `VITE_INFURA_API_KEY`           | Infura API key for RPC         | [Infura Dashboard](https://infura.io/)                                  |
 | `VITE_DISCORD_CLIENT_ID`        | Discord OAuth2 Client ID       | [Discord Developer Portal](https://discord.com/developers/applications) |
-| `VITE_REDIRECT_URL`             | OAuth2 redirect URL            | Your app URL (e.g., `https://discord.alainnicolas.fr`)                  |
+| `VITE_REDIRECT_URL`             | OAuth2 redirect URL            | Your app URL (e.g., `https://alainnicolas.fr/discord/`)                 |
 | `VITE_PUBLIC_SITE_URL`          | Public deployment URL          | Your frontend domain                                                    |
 | `VITE_INSIGHTS_ID`              | Optional analytics site ID     | Your analytics provider                                                 |
 
@@ -146,7 +146,7 @@ Copy the `.env.example` files and fill in your values:
 | ------------------------ | ------------------------------ | ----------------------------------------------------------------------- |
 | `VITE_DISCORD_CLIENT_ID` | Discord OAuth2 Client ID       | [Discord Developer Portal](https://discord.com/developers/applications) |
 | `DISCORD_CLIENT_SECRET`  | Discord OAuth2 Client Secret   | Same as above                                                           |
-| `VITE_REDIRECT_URL`      | OAuth2 redirect URL            | Your app URL (e.g., `https://discord.alainnicolas.fr`)                  |
+| `VITE_REDIRECT_URL`      | OAuth2 redirect URL            | Your app URL (e.g., `https://alainnicolas.fr/discord/`)                 |
 | `SIGNER_PRIVATE_KEY`     | Private key for signing guilds | Your wallet (must match `SIGNER_ADDRESS` in contract)                   |
 
 OAuth state is issued by the Netlify Function and stored in Netlify Blobs with strong reads and ETag compare-and-set. Set `VITE_REDIRECT_URL` to the exact app URL for each deploy context; Netlify's `CONTEXT` separates production and deploy-preview state stores. The browser receives only the short-lived OAuth state URL and an `HttpOnly; Secure; SameSite=Lax` binding cookie. A callback without the original cookie, wallet, chain, origin, or deployment context is rejected before Discord is contacted. If the state store is unavailable, login fails closed with HTTP 503.

@@ -117,3 +117,14 @@ test('runtime monitor detects a missing first-party asset', async ({ page }) => 
     .toBe(true);
   expect(errors.filter((error) => !error.includes('/assets/regression-probe.js'))).toEqual([]);
 });
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('serves the prerendered landing screen', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'Discord Attestation' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Connect Discord' })).toBeVisible();
+    await expect(page.locator('body')).not.toContainText('Loading');
+  });
+});

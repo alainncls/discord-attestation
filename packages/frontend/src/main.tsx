@@ -1,5 +1,5 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import './index.css';
 import './App.css';
 import { AppBootstrap } from './AppBootstrap';
@@ -7,11 +7,18 @@ import { AppBootstrap } from './AppBootstrap';
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Missing #root element');
 
-createRoot(rootElement).render(
+const app = (
   <StrictMode>
     <AppBootstrap />
-  </StrictMode>,
+  </StrictMode>
 );
+const searchParams = new URLSearchParams(window.location.search);
+// The prerendered markup is the landing state; an OAuth callback renders a different first tree.
+if (rootElement.hasChildNodes() && !searchParams.has('code') && !searchParams.has('error')) {
+  hydrateRoot(rootElement, app);
+} else {
+  createRoot(rootElement).render(app);
+}
 
 const loadInsights = () =>
   new Promise<InsightsAnalytics | undefined>((resolve, reject) => {

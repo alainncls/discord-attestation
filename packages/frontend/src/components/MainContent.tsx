@@ -47,10 +47,9 @@ const MainContent = ({
 
   if (!isLoggedIn) {
     return (
-      <>
-        <Intro />
+      <Intro>
         <LoginWithDiscord address={walletAddress} chainId={walletChainId} />
-      </>
+      </Intro>
     );
   }
 

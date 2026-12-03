@@ -25,8 +25,9 @@ export const LandingShell = ({ isRuntimeLoading, onConnectWallet }: LandingShell
         </button>
       </Header>
       <main id="main-content" className="main-wrapper">
-        <Intro />
-        <LoginWithDiscord />
+        <Intro>
+          <LoginWithDiscord />
+        </Intro>
       </main>
       <Footer />
     </div>

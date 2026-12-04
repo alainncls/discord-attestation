@@ -9,6 +9,7 @@ interface AppRuntimeProps {
 type AppRuntimeComponent = ComponentType<AppRuntimeProps>;
 
 const shouldLoadRuntimeImmediately = () => {
+  if (typeof window === 'undefined') return false;
   const searchParams = new URLSearchParams(window.location.search);
 
   return searchParams.has('code') || searchParams.has('error');

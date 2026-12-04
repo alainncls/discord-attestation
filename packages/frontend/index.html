@@ -66,39 +66,8 @@
     </script>
   </head>
   <body>
-    <div id="root">
-      <main>
-        <h1>Discord Attestation</h1>
-        <h2>Verify Discord server membership on Linea</h2>
-        <p>
-          Turn a Discord server membership into a Verax attestation tied to your wallet. Apps and
-          communities on Linea can then check it on-chain, without access to your Discord account.
-        </p>
-        <noscript><p>Connecting a wallet and Discord requires JavaScript.</p></noscript>
-        <h2>What is attested</h2>
-        <p>
-          One attestation per server: your wallet address as the subject, the server ID, the server
-          name and an expiration date 30 days after you connect Discord. It does not contain your
-          Discord user ID, username, roles or messages.
-        </p>
-        <h2>How verification works</h2>
-        <p>
-          The backend signs each server for your wallet (EIP-712). The DiscordPortal contract checks
-          the signature, the schema, the fee and that the sender is the subject. Verax stores the
-          attestation, and anyone can read it on the Verax Explorer.
-        </p>
-        <h2>Before you start</h2>
-        <p>
-          A wallet on Linea Mainnet or Linea Sepolia, ETH for the 0.0001 ETH portal fee and gas, and
-          a Discord account that is a member of the server.
-        </p>
-        <h2>Limitations</h2>
-        <p>
-          The attestation is public and links your wallet to the server. It proves membership at
-          sign-in time, expires after 30 days, and only the portal owner can revoke it.
-        </p>
-      </main>
-    </div>
+    <noscript><p>Connecting a wallet and Discord requires JavaScript.</p></noscript>
+    <div id="root"></div>
     <script src="/project-analytics.js" defer></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>

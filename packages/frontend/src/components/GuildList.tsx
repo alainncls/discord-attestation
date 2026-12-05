@@ -20,7 +20,7 @@ const GuildList = ({
   return (
     <section className="guilds" aria-labelledby="guilds-title">
       <div className="guilds-header">
-        <h2 id="guilds-title">Your servers</h2>
+        <h1 id="guilds-title">Your servers</h1>
         <span className="guilds-count">{guilds.length}</span>
       </div>
       <ul className="guild-list">

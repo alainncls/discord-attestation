@@ -1,5 +1,5 @@
 import type { Address, Hex } from 'viem';
-import { linea, lineaSepolia } from 'wagmi/chains';
+import { LINEA_MAINNET_CHAIN_ID, LINEA_SEPOLIA_CHAIN_ID } from './chains';
 
 export const PORTAL_ID_TESTNET: Address = '0xF22F348C9257f418509EC03D6bc0c31A20bd9E46';
 export const PORTAL_ID: Address = '0x6c3bA43A3c4AC6579d44Baeb84E9Cfc23654964F';
@@ -17,7 +17,7 @@ export const ATTESTATION_REGISTERED_EVENT_TOPIC: Hex =
   '0xfe10586889e06530420fe4a0d86aa4f7afc3c9dc84b0c77b731a9615496ef18a';
 
 export const getAttestationRegistryAddress = (chainId?: number): Address | undefined => {
-  if (chainId === linea.id) return LINEA_MAINNET_ATTESTATION_REGISTRY;
-  if (chainId === lineaSepolia.id) return LINEA_SEPOLIA_ATTESTATION_REGISTRY;
+  if (chainId === LINEA_MAINNET_CHAIN_ID) return LINEA_MAINNET_ATTESTATION_REGISTRY;
+  if (chainId === LINEA_SEPOLIA_CHAIN_ID) return LINEA_SEPOLIA_ATTESTATION_REGISTRY;
   return undefined;
 };

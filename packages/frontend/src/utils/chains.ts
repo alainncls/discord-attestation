@@ -1,0 +1,2 @@
+export const LINEA_MAINNET_CHAIN_ID = 59144;
+export const LINEA_SEPOLIA_CHAIN_ID = 59141;

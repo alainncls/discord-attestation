@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 import { PORTAL_ID, SCHEMA_ID } from '../utils/constants';
+import { FAQ } from '../landingContent';
+import { Builders } from './Builders';
 import './Intro.css';
 
 const EXPLORER_URL = 'https://explorer.ver.ax/linea';
@@ -8,16 +10,11 @@ export const Intro = ({ children }: { children?: ReactNode }) => {
   return (
     <div className="intro">
       <section className="intro-hero" aria-labelledby="intro-title">
-        <h2 id="intro-title">Verify Discord server membership on Linea</h2>
+        <h1 id="intro-title">Verify Discord server membership on Linea</h1>
         <p className="intro-lead">
-          Turn a Discord server membership into a Verax attestation tied to your wallet. Apps and
-          communities on Linea can then check it on-chain, without access to your Discord account.
+          Discord Attestation is a free, open-source web app that issues a Verax attestation on
+          Linea. The attestation shows that the owner of a wallet is a member of a Discord server.
         </p>
-        <ol className="intro-steps" aria-label="Steps">
-          <li>Connect a Linea wallet</li>
-          <li>Connect Discord</li>
-          <li>Attest a server</li>
-        </ol>
         {children}
       </section>
 
@@ -48,28 +45,6 @@ export const Intro = ({ children }: { children?: ReactNode }) => {
         </div>
         <figcaption>Example record. The values are illustrative.</figcaption>
       </figure>
-
-      <section aria-labelledby="who-title">
-        <h2 id="who-title">Who it helps</h2>
-        <ul className="intro-cards">
-          <li>
-            <h3>Community members</h3>
-            <p>
-              Show that your wallet belongs to a member of a server, without sharing a username.
-            </p>
-          </li>
-          <li>
-            <h3>Community teams</h3>
-            <p>Gate an allowlist, a claim or a role on wallets that hold a valid attestation.</p>
-          </li>
-          <li>
-            <h3>Builders</h3>
-            <p>
-              Read the attestations with the Verax SDK, subgraph or explorer, like any Verax data.
-            </p>
-          </li>
-        </ul>
-      </section>
 
       <section aria-labelledby="what-title">
         <h2 id="what-title">What is attested</h2>
@@ -145,6 +120,16 @@ export const Intro = ({ children }: { children?: ReactNode }) => {
           </li>
           <li>The app lists up to 1,000 servers per account.</li>
         </ul>
+      </section>
+      <Builders />
+      <section aria-labelledby="faq-title">
+        <h2 id="faq-title">FAQ</h2>
+        {FAQ.map(({ question, answer }) => (
+          <div className="faq-entry" key={question}>
+            <h3>{question}</h3>
+            <p>{answer}</p>
+          </div>
+        ))}
       </section>
     </div>
   );

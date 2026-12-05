@@ -5,7 +5,7 @@ const Header = ({ children }: { children?: ReactNode }) => {
   return (
     <header className="header">
       <div className="header-content">
-        <h1 className="header-title">Discord Attestation</h1>
+        <p className="header-title">Discord Attestation</p>
         {children}
       </div>
     </header>

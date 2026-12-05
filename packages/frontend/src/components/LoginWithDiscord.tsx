@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import './LoginWithDiscord.css';
 import { DiscordIcon } from './icons';
-import { linea, lineaSepolia } from 'wagmi/chains';
+import { LINEA_MAINNET_CHAIN_ID, LINEA_SEPOLIA_CHAIN_ID } from '../utils/chains';
 
 interface LoginWithDiscordProps {
   address?: `0x${string}` | undefined;
@@ -73,7 +73,7 @@ const LoginWithDiscord = ({ address, chainId, onAuthorize }: LoginWithDiscordPro
     }
   };
 
-  const isSupportedChain = chainId === linea.id || chainId === lineaSepolia.id;
+  const isSupportedChain = chainId === LINEA_MAINNET_CHAIN_ID || chainId === LINEA_SEPOLIA_CHAIN_ID;
 
   return (
     <div className="login-container">

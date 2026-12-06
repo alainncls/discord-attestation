@@ -54,3 +54,20 @@
     padding: var(--space-md);
   }
 }
+
+.footer-content {
+  flex-wrap: wrap;
+}
+
+.footer-projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md);
+  font-size: 0.875rem;
+}
+
+.footer-projects a,
+.copyright a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}

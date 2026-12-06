@@ -5,7 +5,7 @@
   margin-bottom: var(--space-md);
 }
 
-.guilds-header h2 {
+.guilds-header h1 {
   margin: 0;
   font-size: 1.25rem;
   font-weight: 600;

@@ -40,6 +40,7 @@ const MainContent = ({
   if (isLoading) {
     return (
       <div className="main-state">
+        <h1 className="sr-only">Discord Attestation</h1>
         <Spinner />
       </div>
     );
@@ -55,9 +56,10 @@ const MainContent = ({
 
   if (guilds.length === 0) {
     return (
-      <p className="main-state" role="status">
-        No servers found.
-      </p>
+      <div className="main-state">
+        <h1>Your servers</h1>
+        <p role="status">No servers found.</p>
+      </div>
     );
   }
 

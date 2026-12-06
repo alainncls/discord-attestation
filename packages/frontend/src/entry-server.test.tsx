@@ -9,8 +9,9 @@ describe('prerendered landing', () => {
   it('contains the heading and the Discord call to action without a loading state', () => {
     const html = render();
 
-    expect(html).toContain('<h1 class="header-title">Discord Attestation</h1>');
+    expect(html).toContain('<h1 id="intro-title">Verify Discord server membership on Linea</h1>');
     expect(html).toContain('Connect wallet');
+    expect(html).toContain('<h2 id="faq-title">FAQ</h2>');
     expect(html).toContain('Connect Discord');
     expect(html).not.toContain('Loading');
   });

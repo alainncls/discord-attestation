@@ -55,15 +55,23 @@ test.describe('production build smoke', () => {
   test('renders the landing screen without runtime errors', async ({ page }) => {
     const runtimeErrors = captureRuntimeErrors(page);
     const mockedRequests = await mockWalletDiscovery(page);
+    const walletRequests: string[] = [];
+    page.on('request', (request) => {
+      if (/\/wallet-(core|ui)-[^/]+\.js$/.test(request.url())) walletRequests.push(request.url());
+    });
 
-    await page.goto('/');
+    await page.goto('/', { waitUntil: 'networkidle' });
+    expect(walletRequests).toEqual([]);
 
-    await expect(page.getByRole('heading', { name: 'Discord Attestation' })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'Verify Discord server membership on Linea', level: 1 }),
+    ).toBeVisible();
     await expect(page.getByRole('button', { name: 'Connect wallet' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Connect Discord' })).toBeDisabled();
 
     await page.getByRole('button', { name: 'Connect wallet' }).click();
     await expect(page.locator('appkit-button')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
     await expect(page.locator('body')).not.toHaveText('');
     await expect.poll(() => mockedRequests.length).toBeGreaterThan(0);
     expect(
@@ -123,7 +131,9 @@ test.describe('without JavaScript', () => {
 
   test('serves the prerendered landing screen', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: 'Discord Attestation' })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'Verify Discord server membership on Linea', level: 1 }),
+    ).toBeVisible();
     await expect(page.getByRole('button', { name: 'Connect Discord' })).toBeVisible();
     await expect(page.locator('body')).not.toContainText('Loading');
   });

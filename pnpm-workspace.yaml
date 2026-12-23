@@ -36,6 +36,8 @@ catalog:
   wagmi: 3.7.12
 
 overrides:
+  # GHSA-mc5p-3gj7-h877: security override for WalletConnect pinned dependency.
+  es-toolkit: 1.53.1
   # GHSA-w3gc-668g-rf8f: patch cross-spawn without leaving the 7.x line.
   'cross-spawn@>=7 <7.1.1': 7.1.1
   # GHSA-37g9-w4hg-h9qr: keep each ws consumer on its current major.

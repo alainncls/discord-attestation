@@ -24,8 +24,8 @@
     "globals": "catalog:",
     "husky": "9.1.7",
     "prettier": "catalog:",
-    "sort-package-json": "4.1.0",
-    "tsx": "4.23.15",
+    "sort-package-json": "4.2.1",
+    "tsx": "4.23.16",
     "typescript": "catalog:",
     "typescript-eslint": "catalog:"
   },

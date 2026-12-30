@@ -18,10 +18,10 @@ catalog:
   '@types/react': 19.3.4
   '@types/react-dom': 19.3.0
   '@verax-attestation-registry/verax-sdk': 5.4.0
-  '@vitejs/plugin-react': 6.3.1
+  '@vitejs/plugin-react': 6.4.0
   '@wagmi/connectors': 8.2.5
   '@wagmi/core': 3.6.10
-  axios: 1.22.0
+  axios: 1.23.0
   eslint: 10.17.0
   eslint-config-prettier: 10.2.0
   globals: 17.15.1
